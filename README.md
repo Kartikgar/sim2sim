@@ -1,6 +1,6 @@
 # Sim2Sim
 
-A simulation-to-simulation transfer project for robotics.
+A simulation-to-simulation transfer to mujoco
 
 ## Overview
 
@@ -15,13 +15,53 @@ This repository contains code for transferring policies and models between diffe
 
 ## Setup
 
-[Add setup instructions here]
+### Prerequisites
+
+- [Conda](https://docs.conda.io/en/latest/miniconda.html) or [Miniconda](https://docs.conda.io/en/latest/miniconda.html) installed
+
+### Installation
+
+1. Clone this repository:
+   ```bash
+   git clone git@github.com:Kartikgar/sim2sim.git
+   cd sim2sim
+   ```
+
+2. Create and activate the conda environment from the YAML file:
+   ```bash
+   conda env create -f humanoid.yml
+   conda activate humanoid
+   ```
 
 ## Usage
 
-[Add usage instructions here]
+### Configuration
 
-## License
+The configuration file (e.g., `g1_mg.yaml`) contains all the settings for running the simulation, including:
 
-[Add license information here]
+- **Model paths**: Policy models, manipulation policies, and estimator models
+- **Noise settings**: Observation noise parameters (angular velocity, command, DOF position/velocity, etc.)
+- **Domain randomization (DR)**: PD controller gain noise scales (kp_noise_scale, kd_noise_scale)
+
+You can modify these settings by editing the YAML configuration file before running the simulation.
+
+### Running the Simulation
+
+To run the simulation with a configuration file:
+
+```bash
+python deploy_mujoco_mg_manip.py g1_mg.yaml
+```
+
+### Saving Video Output
+
+To run the simulation and save a video:
+
+```bash
+python deploy_mujoco_mg_manip.py g1_mg.yaml --save_video --video_filename "loco_with_noise.mp4"
+```
+
+You can customize the video filename by changing the `--video_filename` argument.
+
+
 
