@@ -23,21 +23,21 @@
     <light pos="1 0 3.5" dir="0 0 -1" directional="true"/>
     
     <!-- Table spawned in front of the robot, rotated 90 degrees -->
-    <body name="table" pos="1.35 0 0.32" quat="0.707 0 0 0.707">
+    <body name="table" pos="1.35 0 0.49" quat="0.707 0 0 0.707">
       <!-- Table top -->
-      <geom name="table_top" type="box" size="0.4 0.2 0.02" pos="0 0 0.35" material="table_material"/>
+      <geom name="table_top" type="box" size="0.4 0.2 0.02" pos="0 0 0.0" material="table_material"/>
       <!-- Table legs -->
-      <geom name="table_leg_1" type="box" size="0.02 0.02 0.32" pos="0.35 0.15 0"/>
-      <geom name="table_leg_2" type="box" size="0.02 0.02 0.32" pos="-0.35 0.15 0"/>
-      <geom name="table_leg_3" type="box" size="0.02 0.02 0.32" pos="0.35 -0.15 0"/>
-      <geom name="table_leg_4" type="box" size="0.02 0.02 0.32" pos="-0.35 -0.15 0"/>
+      <geom name="table_leg_1" type="box" size="0.02 0.02 0.25" pos="0.35 0.15 -0.25"/>
+      <geom name="table_leg_2" type="box" size="0.02 0.02 0.25" pos="-0.35 0.15 -0.25"/>
+      <geom name="table_leg_3" type="box" size="0.02 0.02 0.25" pos="0.35 -0.15 -0.25"/>
+      <geom name="table_leg_4" type="box" size="0.02 0.02 0.25" pos="-0.35 -0.15 -0.25"/>
       
       <!-- Add inertial properties for the table -->
       <inertial pos="0 0 0.2" mass="10.0" diaginertia="0.5 0.3 0.5"/>
     </body>
     
     <!-- AprilTag cube as separate worldbody element -->
-    <body name="box" pos="1.35 0.05 0.77" quat="1 0 0 0">
+    <body name="box" pos="1.35 0.05 0.62" quat="1 0 0 0">
       <joint name="box_joint" type="free"/>
       <!-- Red box with AprilTag on front face -->
       <geom name="box_geom" type="box" size="0.1 0.1 0.1" rgba="1.0 0.0 0.0 1.0"/>
