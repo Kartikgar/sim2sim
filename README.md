@@ -93,6 +93,77 @@ The `run_large_experiments.sh` script automates running simulations across multi
    - Saves simulation logs and results
 4. **XML Restoration**: After all experiments complete, automatically restores the original XML configuration from the backup file, ensuring the scene file returns to its initial state
 
+#### Customizing Experiment Parameters
+
+You can modify the number and values of experiments by editing the parameter arrays in `run_large_experiments.sh`. Open the script and modify the following sections:
+
+**Changing the number of seeds:**
+```bash
+# Default: 10 seeds (1-10)
+SEEDS=(1 2 3 4 5 6 7 8 9 10)
+
+# Example: Use only 5 seeds
+SEEDS=(1 2 3 4 5)
+
+# Example: Use specific seeds
+SEEDS=(1 5 10 15 20)
+```
+
+**Changing the masses:**
+```bash
+# Default: 5 masses
+MASSES=(0.5 0.75 1.0 1.25 1.5)
+
+# Example: Use only 3 masses
+MASSES=(0.5 1.0 1.5)
+
+# Example: Use different mass values
+MASSES=(0.3 0.6 0.9 1.2)
+```
+
+**Changing the dimensions:**
+```bash
+# Default: 5 dimension combinations (X Y in cm, Z=20cm fixed)
+DIMENSIONS=(
+  "20 20"
+  "20 25"
+  "20 30"
+  "25 20"
+  "30 20"
+)
+
+# Example: Use only 2 dimension combinations
+DIMENSIONS=(
+  "20 20"
+  "30 30"
+)
+
+# Note: Z_HEIGHT_CM=20 sets the fixed Z dimension
+```
+
+**Changing the friction values:**
+```bash
+# Default: Single friction value
+FRICTIONS=(1.0)
+
+# Example: Multiple friction values
+FRICTIONS=(0.3 0.5 0.8 1.0)
+
+# Example: Single different value
+FRICTIONS=(0.5)
+```
+
+**Total number of experiments:**
+The total number of experiments is calculated as:
+```
+Total = (number of masses) × (number of dimensions) × (number of frictions) × (number of seeds)
+```
+
+For example, with the default settings:
+- 5 masses × 5 dimensions × 1 friction × 10 seeds = **250 experiments**
+
+**Note**: The results directory name automatically reflects the number of parameter values (e.g., `masses5_dims5_fric1_seeds10_...`), so you can easily identify the experiment configuration from the folder name.
+
 #### Folder Structure Created
 
 The script creates a results directory with the following structure:
